@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.vs/
+dist/
+*.user
+*.suo
+*.log
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini

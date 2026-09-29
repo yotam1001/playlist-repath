@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">PlaylistRepath</title><desc id="desc">Bring your playlists along. Review path fixes and export new copies.</desc>
+  <rect width="1200" height="630" fill="#f4f7fc"/>
+  <circle cx="1030" cy="90" r="260" fill="#e1eafb"/>
+  <circle cx="1110" cy="600" r="260" fill="#e8f2ed"/>
+  <rect x="82" y="83" width="62" height="62" rx="15" fill="#265bb5"/>
+  <text x="101" y="129" font-size="46" font-family="Segoe UI,Arial,sans-serif" fill="#fff">↗</text>
+  <text x="164" y="130" font-size="32" font-weight="700" font-family="Segoe UI,Arial,sans-serif" fill="#192632">PlaylistRepath</text>
+  <text x="82" y="299" font-size="72" font-weight="750" font-family="Segoe UI,Arial,sans-serif" fill="#192632">Bring your playlists along.</text>
+  <text x="84" y="367" font-size="30" font-family="Segoe UI,Arial,sans-serif" fill="#526575">Preview path fixes. Export new copies. Keep originals.</text>
+  <rect x="82" y="448" width="238" height="58" rx="12" fill="#265bb5"/>
+  <text x="111" y="487" font-size="25" font-weight="700" font-family="Segoe UI,Arial,sans-serif" fill="#fff">Free for Windows</text>
+  <text x="82" y="556" font-size="22" font-family="Segoe UI,Arial,sans-serif" fill="#526575">Offline · Open source · No account</text>
+</svg>

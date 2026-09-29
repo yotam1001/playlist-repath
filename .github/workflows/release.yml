@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project tests/PlaylistRepath.Tests/PlaylistRepath.Tests.csproj -c Release
+      - shell: pwsh
+        run: |
+          dotnet publish src/PlaylistRepath.App/PlaylistRepath.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o dist/win-x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path dist/win-x64/* -DestinationPath dist/PlaylistRepath-win-x64.zip
+          $hash = (Get-FileHash -Algorithm SHA256 dist/PlaylistRepath-win-x64.zip).Hash.ToLowerInvariant()
+          "$hash  PlaylistRepath-win-x64.zip" | Set-Content -Path dist/SHA256SUMS -Encoding ascii
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create '${{ github.ref_name }}' dist/PlaylistRepath-win-x64.zip dist/SHA256SUMS --title '${{ github.ref_name }}' --generate-notes

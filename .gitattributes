@@ -1,0 +1,6 @@
+* text=auto
+*.cs text eol=lf
+*.csproj text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.svg text eol=lf

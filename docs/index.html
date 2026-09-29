@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Repair M3U playlists after moving your music or video library. Review every proposed fix and export new copies. Free, offline, open source for Windows.">
+  <meta property="og:title" content="PlaylistRepath — bring your playlists along">
+  <meta property="og:description" content="Preview path fixes for moved media libraries and export repaired M3U playlists without touching the originals.">
+  <meta property="og:image" content="https://yotam1001.github.io/playlist-repath/social-card.svg">
+  <meta property="og:type" content="website">
+  <title>PlaylistRepath — repair moved playlists</title>
+  <style>
+    :root { color-scheme: light; --ink:#192632; --muted:#526575; --blue:#265bb5; --line:#d7e0e9; --pale:#f4f7fc; --green:#2f765e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--blue); }
+    .wrap { width:min(1080px,calc(100% - 40px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    .nav { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:750; font-size:1.15rem; }
+    .logo { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:#fff; background:var(--blue); font-size:19px; }
+    nav { display:flex; gap:24px; }
+    nav a { color:var(--muted); text-decoration:none; font-weight:600; }
+    nav a:hover { color:var(--blue); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:56px; padding:92px 0 88px; }
+    .hero > * { min-width:0; }
+    .eyebrow { color:var(--blue); text-transform:uppercase; font-size:.78rem; font-weight:800; letter-spacing:.12em; }
+    h1 { font-size:clamp(2.5rem,5vw,4.35rem); line-height:1.08; letter-spacing:-.045em; margin:18px 0 22px; }
+    .lead { color:var(--muted); font-size:1.18rem; max-width:540px; margin:0 0 30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .button { display:inline-block; border-radius:10px; padding:12px 18px; text-decoration:none; font-weight:700; border:1px solid var(--blue); }
+    .button.primary { background:var(--blue); color:#fff; }
+    .button.secondary { background:#fff; color:var(--blue); }
+    .small { color:var(--muted); font-size:.88rem; margin-top:13px; }
+    .preview { min-width:0; border:1px solid #cbd7e5; border-radius:15px; box-shadow:0 26px 55px rgba(25,49,84,.13); overflow:hidden; background:#fff; transform:rotate(1deg); }
+    .chrome { height:43px; display:flex; align-items:center; gap:8px; padding:0 16px; background:#eaf0f7; border-bottom:1px solid #cbd7e5; }
+    .dot { width:10px; height:10px; border-radius:50%; background:#afbdcc; }
+    .chrome strong { margin-left:12px; font-size:.9rem; }
+    .preview-inner { padding:22px; }
+    .fake-select { border:1px solid var(--line); border-radius:8px; padding:9px 12px; color:var(--muted); font-size:.88rem; margin-bottom:10px; }
+    .fake-select span { display:inline-block; width:96px; color:var(--blue); font-weight:700; }
+    .scan { background:var(--blue); color:#fff; font-size:.84rem; font-weight:700; border-radius:7px; display:inline-block; padding:7px 12px; margin:3px 0 18px; }
+    .result { display:grid; grid-template-columns:25px 83px minmax(0,1fr); gap:10px; align-items:start; border-top:1px solid var(--line); padding:12px 0; font-size:.78rem; }
+    .check { color:var(--green); font-weight:900; }
+    .badge { color:var(--green); font-weight:700; }
+    .badge.review { color:#926218; }
+    .badge.missing { color:#a84d4d; }
+    .path { overflow-wrap:anywhere; color:#3b4d5a; }
+    section.band { background:var(--pale); padding:72px 0; }
+    h2 { font-size:clamp(1.8rem,3vw,2.5rem); letter-spacing:-.025em; margin:0 0 14px; }
+    .section-intro { max-width:670px; color:var(--muted); margin:0 0 32px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; }
+    .card b { display:block; font-size:1.05rem; margin-bottom:7px; }
+    .card p { color:var(--muted); margin:0; }
+    .steps { padding:75px 0; }
+    .step-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .number { color:var(--blue); font-size:.82rem; font-weight:800; letter-spacing:.08em; }
+    .step-grid h3 { margin:9px 0; font-size:1.2rem; }
+    .step-grid p { margin:0; color:var(--muted); }
+    .note { padding:24px; border-left:4px solid var(--blue); background:var(--pale); border-radius:0 10px 10px 0; margin-top:42px; color:var(--muted); }
+    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:.9rem; }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px; }
+    @media(max-width:800px) { .hero { grid-template-columns:minmax(0,1fr); gap:36px; padding:62px 0; } .preview { transform:none; } .cards,.step-grid { grid-template-columns:1fr; } }
+    @media(max-width:520px) { nav { gap:12px; font-size:.86rem; } nav a:last-child { display:none; } .wrap { width:min(100% - 28px,1080px); } .hero { padding-top:48px; } .result { grid-template-columns:18px 62px minmax(0,1fr); gap:6px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="#top"><span class="logo" aria-hidden="true">↗</span> PlaylistRepath</a><nav aria-label="Main"><a href="#how">How it works</a><a href="https://github.com/yotam1001/playlist-repath">Source</a></nav></div></header>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Free · offline · open source</div>
+        <h1>Bring your playlists along.</h1>
+        <p class="lead">Moved your music or video library? Preview path fixes for M3U playlists, choose the right files, and export repaired copies. Your originals stay untouched.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/yotam1001/playlist-repath/releases/latest/download/PlaylistRepath-win-x64.zip">Download for Windows</a><a class="button secondary" href="https://github.com/yotam1001/playlist-repath">View source</a></div>
+        <p class="small">Windows 10/11, 64-bit · No installer or account · Unsigned download</p>
+      </div>
+      <div class="preview" aria-label="Illustration of PlaylistRepath's repair preview">
+        <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><strong>PlaylistRepath</strong></div>
+        <div class="preview-inner"><div class="fake-select"><span>Playlists</span> roadtrip.m3u8</div><div class="fake-select"><span>Media folder</span> Music / Library</div><div class="scan">Scan and preview</div>
+          <div class="result"><span class="check">✓</span><span class="badge">Suggested</span><span class="path">Artist/Album/song.mp3<br>→ Library/Artist/Album/song.mp3</span></div>
+          <div class="result"><span>○</span><span class="badge review">Review</span><span class="path">old/track.mp3<br>→ Choose the correct recording</span></div>
+          <div class="result"><span>○</span><span class="badge missing">Missing</span><span class="path">old/unknown.mp3<br>→ Entry kept as written</span></div>
+        </div>
+      </div>
+    </div>
+    <section class="band"><div class="wrap"><h2>Fix paths with a clear preview</h2><p class="section-intro">The app works from the files you choose. It leaves streams and playlist metadata alone, and shows uncertainty rather than making silent guesses.</p>
+      <div class="cards"><div class="card"><b>Batch repair</b><p>Choose several M3U or M3U8 playlists and scan one media folder.</p></div><div class="card"><b>Review matches</b><p>Confirm filename-only matches and choose between equally good candidates.</p></div><div class="card"><b>Keep originals</b><p>Export new playlist files. Existing playlists and media are never changed.</p></div></div>
+    </div></section>
+    <section class="wrap steps" id="how"><h2>Three steps back to playing</h2><div class="step-grid"><div><span class="number">01</span><h3>Choose</h3><p>Select your playlists and the folder that holds your moved music or video files.</p></div><div><span class="number">02</span><h3>Review</h3><p>Inspect proposed paths. Approve uncertain matches or leave unresolved entries untouched.</p></div><div><span class="number">03</span><h3>Export</h3><p>Save repaired copies and open one in your player to confirm the paths work.</p></div></div>
+      <div class="note"><strong>What it does not do:</strong> PlaylistRepath does not identify renamed recordings by audio content, edit MusicBee MBP files, or guarantee that a matching filename is the correct version. Review the preview before exporting.</div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>PlaylistRepath · MIT licensed · © 2026 yotam1001</span><span><a href="https://github.com/yotam1001/playlist-repath/issues">Report an issue</a> · <a href="https://github.com/yotam1001/playlist-repath/blob/main/README.md">Read documentation</a></span></div></footer>
+</body>
+</html>
