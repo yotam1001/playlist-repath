@@ -1,5 +1,7 @@
 # PlaylistRepath
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/yotam1001)
+
 Repair local M3U playlists after moving a music or video library. PlaylistRepath scans a folder you choose, previews proposed replacements, and exports new playlists. It does not alter your original playlists or media files.
 
 **[Download the latest Windows release](https://github.com/yotam1001/playlist-repath/releases/latest)** · **[Product page](https://yotam1001.github.io/playlist-repath/)**
